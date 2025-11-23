@@ -20,7 +20,7 @@
             overflow-x: hidden;
         }
 
-        /* GİRİŞ PERDESİ (Müzik için gerekli) */
+        /* GİRİŞ PERDESİ */
         #overlay {
             position: fixed;
             top: 0;
@@ -49,13 +49,45 @@
             animation: pulse 2s infinite;
         }
 
+        /* LIGHTBOX (BÜYÜK RESİM MODU) - YENİ EKLENDİ */
+        #lightbox {
+            display: none; /* Başlangıçta gizli */
+            position: fixed;
+            z-index: 10000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9); /* Koyu arka plan */
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border: 4px solid white;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            cursor: default;
+        }
+
+        #lightbox span {
+            position: absolute;
+            bottom: 30px;
+            color: white;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
         /* ANA İÇERİK */
         .container {
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
             text-align: center;
-            opacity: 0; /* Başlangıçta gizli */
+            opacity: 0;
             transition: opacity 2s ease;
         }
 
@@ -118,25 +150,37 @@
             text-align: left;
         }
 
+        /* Galeri Ayarları */
         .gallery {
             display: flex;
             gap: 10px;
             overflow-x: auto;
             padding-bottom: 20px;
-            justify-content: center;
+            justify-content: flex-start; /* Mobilde soldan başlasın */
+        }
+        
+        /* Mobilde kaydırma çubuğunu gizle ama kaydırmaya izin ver */
+        .gallery::-webkit-scrollbar {
+            height: 5px;
+        }
+        .gallery::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
         }
 
         .gallery img {
-            width: 150px;
-            height: 150px;
+            width: 120px;
+            height: 120px;
             object-fit: cover;
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
             transition: transform 0.3s;
+            cursor: zoom-in; /* Tıklanabilir olduğunu gösterir */
+            flex-shrink: 0; /* Resimlerin sıkışmasını engeller */
         }
 
         .gallery img:hover {
-            transform: scale(1.1);
+            transform: scale(1.05);
         }
 
         footer {
@@ -146,18 +190,16 @@
             padding-bottom: 30px;
         }
 
-        /* ANİMASYONLAR */
         @keyframes pulse {
             0% { transform: scale(1); }
             50% { transform: scale(1.1); }
             100% { transform: scale(1); }
         }
 
-        /* MOBİL UYUM */
         @media (max-width: 600px) {
             h1 { font-size: 2.5rem; }
-            .gallery { justify-content: flex-start; }
             .hero-img { width: 90%; }
+            .gallery { padding-left: 10px; padding-right: 10px; }
         }
     </style>
 </head>
@@ -167,9 +209,14 @@
         <button id="start-btn">Sürprizi Aç ❤</button>
     </div>
 
+    <div id="lightbox">
+        <img id="lightbox-img" src="" alt="Büyük Resim">
+        <span>Kapatmak için ekrana dokun</span>
+    </div>
+
     <audio id="bg-music" loop>
         <source src="muzik.mp3" type="audio/mpeg">
-        Tarayıcın bu sesi desteklemiyor.
+        Tarayıcın sesi desteklemiyor.
     </audio>
 
     <div class="container" id="main-content">
@@ -189,8 +236,9 @@
             <p>Öğrencilerin çok şanslı çünkü senin gibi bir öğretmenleri var. Ama ben daha şanslıyım, çünkü senin gibi bir eşim var. Seni çok seviyorum, iyi ki varsın!</p>
         </div>
 
-        <h3>Güzel Anılarımız</h3>
+        <h3>Güzel Anılarımız (Büyütmek için tıkla)</h3>
         <br>
+        
         <div class="gallery">
             <img src="foto1.jpg" alt="Anı 1">
             <img src="foto2.jpg" alt="Anı 2">
@@ -201,32 +249,42 @@
         </div>
 
         <footer>
-            <p>Seni seven eşin, <strong>[Kocan]</strong></p>
+            <p>Seni seven eşin, <strong>[Benzerin]</strong></p>
             <p>24 Kasım 2024</p>
         </footer>
     </div>
 
     <script>
+        // Giriş ve Müzik İşlemleri
         const startBtn = document.getElementById('start-btn');
         const overlay = document.getElementById('overlay');
         const mainContent = document.getElementById('main-content');
         const music = document.getElementById('bg-music');
 
         startBtn.addEventListener('click', () => {
-            // Perdeyi kaldır
             overlay.style.opacity = '0';
-            setTimeout(() => {
-                overlay.style.display = 'none';
-            }, 1000);
-
-            // İçeriği göster
+            setTimeout(() => { overlay.style.display = 'none'; }, 1000);
             mainContent.style.opacity = '1';
+            music.volume = 0.5;
+            music.play().catch(e => console.log(e));
+        });
 
-            // Müziği başlat
-            music.volume = 0.5; // Ses seviyesi %50
-            music.play().catch(error => {
-                console.log("Otomatik oynatma hatası: ", error);
+        // Resim Büyütme (Lightbox) İşlemleri
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const galleryImages = document.querySelectorAll('.gallery img');
+
+        // Her küçük resme tıklama özelliği ekle
+        galleryImages.forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src; // Tıklanan resmin kaynağını al
+                lightbox.style.display = 'flex'; // Lightbox'ı görünür yap
             });
+        });
+
+        // Lightbox'a tıklayınca kapat
+        lightbox.addEventListener('click', () => {
+            lightbox.style.display = 'none';
         });
     </script>
 </body>
