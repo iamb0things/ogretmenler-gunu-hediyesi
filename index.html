@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğretmenler Günün Kutlu Olsun!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* GENEL AYARLAR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* GİRİŞ PERDESİ (Müzik için gerekli) */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ff758c;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+
+        #start-btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background: white;
+            color: #ff758c;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            font-family: 'Dancing Script', cursive;
+            animation: pulse 2s infinite;
+        }
+
+        /* ANA İÇERİK */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            opacity: 0; /* Başlangıçta gizli */
+            transition: opacity 2s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d6336c;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border: 5px solid white;
+            transform: rotate(-2deg);
+        }
+
+        .message-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .message-box::before {
+            content: '❤';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            color: #d6336c;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .special-ed {
+            background: #fff0f3;
+            border-left: 5px solid #d6336c;
+            padding: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            text-align: left;
+        }
+
+        .gallery {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            justify-content: center;
+        }
+
+        .gallery img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #888;
+            padding-bottom: 30px;
+        }
+
+        /* ANİMASYONLAR */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* MOBİL UYUM */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .gallery { justify-content: flex-start; }
+            .hero-img { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <button id="start-btn">Sürprizi Aç ❤</button>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="muzik.mp3" type="audio/mpeg">
+        Tarayıcın bu sesi desteklemiyor.
+    </audio>
+
+    <div class="container" id="main-content">
+        <h1>Öğretmenler Günün Kutlu Olsun!</h1>
+        <h2>Dünyanın En Güzel ve En Sabırlı Öğretmeni</h2>
+
+        <img src="kapak.jpg" alt="Bizim Fotoğrafımız" class="hero-img">
+
+        <div class="message-box">
+            <p><strong>Sevgilim,</strong></p>
+            <p>Bugün sadece bir öğretmenler günü değil, senin o kocaman kalbinle dokunduğun hayatları kutlama günü. Belki Alanya'da, benden uzaktasın ama kalbim her an seninle atıyor.</p>
+            
+            <div class="special-ed">
+                "Özel eğitim, sadece bilgi değil, yürek ister. Sen o minik kalplere ışık, umut ve sevgi oluyorsun. Senin sabrına ve emeğine hayranım."
+            </div>
+
+            <p>Öğrencilerin çok şanslı çünkü senin gibi bir öğretmenleri var. Ama ben daha şanslıyım, çünkü senin gibi bir eşim var. Seni çok seviyorum, iyi ki varsın!</p>
+        </div>
+
+        <h3>Güzel Anılarımız</h3>
+        <br>
+        <div class="gallery">
+            <img src="foto1.jpg" alt="Anı 1">
+            <img src="foto2.jpg" alt="Anı 2">
+            <img src="foto3.jpg" alt="Anı 3">
+            <img src="foto4.jpg" alt="Anı 4">
+            <img src="foto5.jpg" alt="Anı 5">
+            <img src="foto6.jpg" alt="Anı 6">
+        </div>
+
+        <footer>
+            <p>Seni seven eşin, <strong>[Kocan]</strong></p>
+            <p>24 Kasım 2024</p>
+        </footer>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('start-btn');
+        const overlay = document.getElementById('overlay');
+        const mainContent = document.getElementById('main-content');
+        const music = document.getElementById('bg-music');
+
+        startBtn.addEventListener('click', () => {
+            // Perdeyi kaldır
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 1000);
+
+            // İçeriği göster
+            mainContent.style.opacity = '1';
+
+            // Müziği başlat
+            music.volume = 0.5; // Ses seviyesi %50
+            music.play().catch(error => {
+                console.log("Otomatik oynatma hatası: ", error);
+            });
+        });
+    </script>
+</body>
+</html>
